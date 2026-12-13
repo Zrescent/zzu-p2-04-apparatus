@@ -1,0 +1,18 @@
+# Runtime dependencies (all optional except Python 3.8+).
+# The deterministic scripts (model/validate/build_svg/tables/run/rename/disconnect)
+# use ONLY the standard library and need no pip install.
+
+# Preferred renderer: real PNG + PDF from SVG, correct CJK text via fontconfig.
+# pip install cairosvg          # 2.7+ ; needs cairocffi + libcairo/fontconfig
+
+# Fallback A (system tool):  rsvg-convert  (librsvg), no pip install.
+
+# Fallback B (pure-pip, no native libs):
+#   pip install svglib reportlab   # SVG -> PDF (CJK text support is limited)
+#   pip install pymupdf            # PDF -> PNG rasterisation (PyMuPDF)
+
+# CJK fonts: the SVG uses font-family "Noto Sans SC, Microsoft YaHei, SimHei,
+# WenQuanYi Micro Hei, sans-serif".  On Linux install a CJK-capable font if the
+# environment lacks one (e.g. fonts-noto-cjk).  Without it, non-ASCII labels may
+# render as boxes in PNG/PDF; the geometry and connectivity remain correct and
+# the limitation is recorded in result.json.

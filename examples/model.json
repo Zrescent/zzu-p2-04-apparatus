@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "title": "差分吸收光学测量装置",
+  "source_files": ["material.txt"],
+  "components": [
+    {
+      "id": "C1",
+      "name": "激光器",
+      "quantity": 1,
+      "role": "source",
+      "symbol": "source",
+      "ports": [
+        {"id": "C1.out", "name": "出光口", "direction": "out", "kind": "optical"}
+      ],
+      "params": {"波长": {"value": "532 nm", "source": "material.txt#L3"}},
+      "source": "material.txt#L3",
+      "pos": {"x": 120, "y": 150}
+    },
+    {
+      "id": "C2",
+      "name": "分束镜",
+      "quantity": 1,
+      "role": "process",
+      "symbol": "box",
+      "ports": [
+        {"id": "C2.in", "name": "入射口", "direction": "in", "kind": "optical"},
+        {"id": "C2.t1", "name": "透射口1", "direction": "out", "kind": "optical"},
+        {"id": "C2.t2", "name": "透射口2", "direction": "out", "kind": "optical"}
+      ],
+      "params": {},
+      "source": "material.txt#L3",
+      "pos": {"x": 380, "y": 150}
+    },
+    {
+      "id": "C3",
+      "name": "样品池",
+      "quantity": 1,
+      "role": "process",
+      "symbol": "box",
+      "ports": [
+        {"id": "C3.in", "name": "进光口", "direction": "in", "kind": "optical"},
+        {"id": "C3.out", "name": "出光口", "direction": "out", "kind": "optical"}
+      ],
+      "params": {},
+      "source": "material.txt#L4",
+      "pos": {"x": 640, "y": 60}
+    },
+    {
+      "id": "C4",
+      "name": "参考池",
+      "quantity": 1,
+      "role": "process",
+      "symbol": "box",
+      "ports": [
+        {"id": "C4.in", "name": "进光口", "direction": "in", "kind": "optical"},
+        {"id": "C4.out", "name": "出光口", "direction": "out", "kind": "optical"}
+      ],
+      "params": {},
+      "source": "material.txt#L4",
+      "pos": {"x": 640, "y": 280}
+    },
+    {
+      "id": "C5",
+      "name": "光电探测器A",
+      "quantity": 1,
+      "role": "sensor",
+      "symbol": "box",
+      "ports": [
+        {"id": "C5.in", "name": "受光口", "direction": "in", "kind": "optical"},
+        {"id": "C5.sig", "name": "信号输出", "direction": "out", "kind": "signal"}
+      ],
+      "params": {},
+      "source": "material.txt#L6",
+      "pos": {"x": 900, "y": 60}
+    },
+    {
+      "id": "C6",
+      "name": "光电探测器B",
+      "quantity": 1,
+      "role": "sensor",
+      "symbol": "box",
+      "ports": [
+        {"id": "C6.in", "name": "受光口", "direction": "in", "kind": "optical"},
+        {"id": "C6.sig", "name": "信号输出", "direction": "out", "kind": "signal"}
+      ],
+      "params": {},
+      "source": "material.txt#L6",
+      "pos": {"x": 900, "y": 280}
+    },
+    {
+      "id": "C7",
+      "name": "数据采集卡",
+      "quantity": 1,
+      "role": "process",
+      "symbol": "box",
+      "ports": [
+        {"id": "C7.ch1", "name": "通道1", "direction": "in", "kind": "signal"},
+        {"id": "C7.ch2", "name": "通道2", "direction": "in", "kind": "signal"},
+        {"id": "C7.out", "name": "数据输出", "direction": "out", "kind": "data"}
+      ],
+      "params": {},
+      "source": "material.txt#L7",
+      "pos": {"x": 1160, "y": 170}
+    },
+    {
+      "id": "C8",
+      "name": "计算机",
+      "quantity": 1,
+      "role": "process",
+      "symbol": "box",
+      "ports": [
+        {"id": "C8.in", "name": "数据输入", "direction": "in", "kind": "data"}
+      ],
+      "params": {},
+      "source": "material.txt#L8",
+      "pos": {"x": 1420, "y": 170}
+    }
+  ],
+  "connections": [
+    {"id": "L1", "from": "C1.out", "to": "C2.in", "kind": "optical", "label": "", "source": "material.txt#L3"},
+    {"id": "L2", "from": "C2.t1", "to": "C3.in", "kind": "optical", "label": "", "source": "material.txt#L4"},
+    {"id": "L3", "from": "C2.t2", "to": "C4.in", "kind": "optical", "label": "", "source": "material.txt#L4"},
+    {"id": "L4", "from": "C3.out", "to": "C5.in", "kind": "optical", "label": "", "source": "material.txt#L6"},
+    {"id": "L5", "from": "C4.out", "to": "C6.in", "kind": "optical", "label": "", "source": "material.txt#L6"},
+    {"id": "L6", "from": "C5.sig", "to": "C7.ch1", "kind": "signal", "label": "", "source": "material.txt#L7"},
+    {"id": "L7", "from": "C6.sig", "to": "C7.ch2", "kind": "signal", "label": "", "source": "material.txt#L7"},
+    {"id": "L8", "from": "C7.out", "to": "C8.in", "kind": "data", "label": "", "source": "material.txt#L8"}
+  ],
+  "steps": [
+    {"id": "S1", "text": "开启激光器预热", "after": [], "component_ids": ["C1"], "source": "material.txt#L10"},
+    {"id": "S2", "text": "分束并记录基线", "after": ["S1"], "component_ids": ["C2", "C3", "C4"], "source": "material.txt#L10"},
+    {"id": "S3", "text": "采集差分信号", "after": ["S2"], "component_ids": ["C5", "C6", "C7"], "source": "material.txt#L10"},
+    {"id": "S4", "text": "处理数据并绘图", "after": ["S3"], "component_ids": ["C8"], "source": "material.txt#L10"}
+  ],
+  "unknowns": [
+    {"object": "C3", "field": "光程", "note": "原文未给出", "source": ""},
+    {"object": "C3", "field": "流量", "note": "原文未给出", "source": ""},
+    {"object": "C4", "field": "光程", "note": "原文未给出", "source": ""}
+  ],
+  "open_ports": [],
+  "notes": ["合成示例：仅演示抽取与绘制流程，不代表任何真实装置参数。"]
+}

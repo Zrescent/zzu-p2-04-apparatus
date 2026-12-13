@@ -1,0 +1,9 @@
+{
+  "case_id": "example-optical-001",
+  "output_contract": {
+    "formats": ["svg", "png", "pdf", "markdown"],
+    "notes": "示意用例，非平台正式案例。output_contract 结构仅为演示，正式以 /input/case.json 为准。"
+  },
+  "materials": ["material.txt"],
+  "task_md": "task.md"
+}
